@@ -26,6 +26,8 @@ export const HOME_CONTENT = {
   voyage: {
     eyebrow: 'The ZEMS standard',
     stage1Title: 'Every voyage carries risk.',
+    stage1Body:
+      'From pre-purchase inspections to casualty investigations, decisions at sea depend on independent, documented findings.',
     stage2Line1: 'Every decision',
     stage2Line2: 'needs evidence.',
     stage2Sub:

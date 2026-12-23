@@ -125,7 +125,7 @@ export function Navbar({ solidAlways = false }) {
                         aria-controls="services-mega-menu"
                         onClick={() => setMegaOpen((v) => !v)}
                         onKeyDown={handleTriggerKeyDown}
-                        className={`zems-link relative inline-flex cursor-pointer items-center gap-1.5 bg-transparent py-1 font-body text-[15px] font-medium tracking-[0.005em] transition-colors ${
+                        className={`zems-link relative inline-flex cursor-pointer items-center gap-1.5 bg-transparent py-1 font-display text-[15px] font-medium tracking-[0.01em] transition-colors ${
                           megaOpen
                             ? 'text-white'
                             : 'text-white/[0.78] hover:text-white'
@@ -149,7 +149,7 @@ export function Navbar({ solidAlways = false }) {
                     key={link.label}
                     to={link.to}
                     onClick={() => setMegaOpen(false)}
-                    className="zems-link font-body text-[15px] font-medium tracking-[0.005em] text-white/[0.78] no-underline hover:text-white"
+                    className="zems-link font-display text-[15px] font-medium tracking-[0.01em] text-white/[0.78] no-underline hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -215,7 +215,7 @@ export function Navbar({ solidAlways = false }) {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-body text-[12px] font-semibold text-[var(--gold-light)] tabular-nums">
+                          <span className="font-display text-[12px] font-semibold tracking-[0.06em] text-[var(--gold-light)] tabular-nums">
                             Division {div.number}
                           </span>
                           <Tag tone={div.mode === 'remote' ? 'teal' : 'gold'}>
@@ -235,7 +235,7 @@ export function Navbar({ solidAlways = false }) {
                               <Link
                                 to={`/services/${div.id}#${service.slug}`}
                                 onClick={() => setMegaOpen(false)}
-                                className="block font-body text-[15px] font-medium leading-snug text-white/[0.78] no-underline transition-colors hover:text-white"
+                                className="block font-display text-[14.5px] font-medium leading-snug text-white/[0.78] no-underline transition-colors hover:text-white"
                               >
                                 {service.name}
                               </Link>
@@ -247,7 +247,7 @@ export function Navbar({ solidAlways = false }) {
                       <Link
                         to={`/services/${div.id}`}
                         onClick={() => setMegaOpen(false)}
-                        className="mt-5 inline-flex items-center gap-1.5 font-body text-[13px] font-semibold text-[var(--gold-light)] no-underline transition-colors hover:text-white"
+                        className="mt-5 inline-flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--gold-light)] no-underline transition-colors hover:text-white"
                       >
                         <span>All {div.services.length} services</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />

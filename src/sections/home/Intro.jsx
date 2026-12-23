@@ -39,26 +39,25 @@ function startedOnHome() {
 }
 
 /**
- * v2 Intro sequence (~2.6s total, strictly <= 2.7s):
- * - Keeps compass ring, needle, icon and horizon split.
- * - Removes coordinates line; fades in tagline "Navigating Expertise. Delivering Solutions." in Inter 15px.
- * - Plays full sequence only when session starts on "/", otherwise 0.4s fade.
- * - Skipped entirely under prefers-reduced-motion.
+ * Intro (about 2.3 s, first visit per session on "/").
+ * Calm and premium: a thin gold ring draws around the ZEMS icon, the company
+ * name reveals in spaced capitals, a short gold rule grows beneath it, the
+ * tagline fades in, then the whole panel lifts away like a curtain with a
+ * soft curved lower edge. Other entry pages get a 0.4 s fade. Skipped with
+ * reduced motion.
  */
 export function Intro({ onComplete }) {
   const reducedMotion = useReducedMotion()
   const stepMode = isStepMode()
   const rootRef = useRef(null)
-  const topHalfRef = useRef(null)
-  const bottomHalfRef = useRef(null)
+  const curtainRef = useRef(null)
+  const contentRef = useRef(null)
   const ringRef = useRef(null)
   const ticksRef = useRef(null)
-  const needleRef = useRef(null)
   const iconRef = useRef(null)
-  const lettersRef = useRef(null)
+  const nameRef = useRef(null)
+  const ruleRef = useRef(null)
   const taglineRef = useRef(null)
-  const horizonRef = useRef(null)
-  const centerWrapRef = useRef(null)
 
   const [mode] = useState(() => {
     if (stepMode) return 'full'
@@ -78,12 +77,12 @@ export function Intro({ onComplete }) {
 
   useGSAP(
     () => {
-      if (mode === 'skip' || !rootRef.current) return
+      if (mode === 'skip' || !rootRef.current) return undefined
 
       if (mode === 'nonHome' || mode === 'repeat') {
-        gsap.to(rootRef.current, {
+        const t = gsap.to(rootRef.current, {
           opacity: 0,
-          duration: mode === 'nonHome' ? 0.4 : 0.45,
+          duration: 0.4,
           ease: 'power2.out',
           onComplete: () => {
             markIntroSeen()
@@ -91,25 +90,19 @@ export function Intro({ onComplete }) {
             onComplete?.()
           },
         })
-        return
+        return () => t.kill()
       }
 
       const ring = ringRef.current
-      const ringLen = ring ? ring.getTotalLength() : 540
-      const letterEls = lettersRef.current
-        ? Array.from(lettersRef.current.querySelectorAll('[data-letter]'))
-        : []
+      const ringLen = ring ? ring.getTotalLength() : 600
+      const nameInner = nameRef.current ? nameRef.current.querySelector('[data-intro-name]') : null
 
-      gsap.set(ring, { strokeDasharray: ringLen, strokeDashoffset: ringLen })
+      gsap.set(ring, { strokeDasharray: ringLen, strokeDashoffset: ringLen, rotation: -90, svgOrigin: '100 100' })
       gsap.set(ticksRef.current, { opacity: 0 })
-      gsap.set(needleRef.current, { rotation: 220, transformOrigin: '100px 100px', opacity: 0 })
-      gsap.set(iconRef.current, { opacity: 0, scale: 0.96 })
-      gsap.set(letterEls, { yPercent: 110, opacity: 0 })
+      gsap.set(iconRef.current, { opacity: 0, scale: 0.9 })
+      gsap.set(nameInner, { yPercent: 110 })
+      gsap.set(ruleRef.current, { scaleX: 0, transformOrigin: 'center center' })
       gsap.set(taglineRef.current, { opacity: 0, y: 8 })
-      gsap.set(horizonRef.current, { scaleX: 0, transformOrigin: 'center center', opacity: 0 })
-      gsap.set(topHalfRef.current, { yPercent: 0 })
-      gsap.set(bottomHalfRef.current, { yPercent: 0 })
-      gsap.set(centerWrapRef.current, { opacity: 1 })
 
       const tl = gsap.timeline({
         paused: stepMode,
@@ -122,22 +115,14 @@ export function Intro({ onComplete }) {
         },
       })
 
-      tl.to(ring, { strokeDashoffset: 0, duration: 0.78, ease: 'power2.inOut' }, 0.15)
-      tl.to(ticksRef.current, { opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.3)
-      tl.to(needleRef.current, { opacity: 1, duration: 0.12 }, 0.45)
-      tl.to(needleRef.current, { rotation: 0, duration: 0.95, ease: 'elastic.out(1, 0.5)' }, 0.45)
-      tl.to(iconRef.current, { opacity: 1, scale: 1, duration: 0.42, ease: 'power3.out' }, 1.0)
-      tl.to(
-        letterEls,
-        { yPercent: 0, opacity: 1, duration: 0.42, stagger: 0.05, ease: 'power3.out' },
-        1.05
-      )
-      tl.to(taglineRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.25)
-      tl.to(horizonRef.current, { opacity: 1, scaleX: 1, duration: 0.3, ease: 'power2.inOut' }, 1.92)
-      tl.to(centerWrapRef.current, { opacity: 0, duration: 0.2, ease: 'power2.in' }, 2.08)
-      tl.to(topHalfRef.current, { yPercent: -100, duration: 0.48, ease: 'power3.inOut' }, 2.1)
-      tl.to(bottomHalfRef.current, { yPercent: 100, duration: 0.48, ease: 'power3.inOut' }, 2.1)
-      tl.to(horizonRef.current, { opacity: 0, duration: 0.16 }, 2.42)
+      tl.to(ring, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.1)
+      tl.to(ticksRef.current, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.7)
+      tl.to(iconRef.current, { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, 0.35)
+      tl.to(nameInner, { yPercent: 0, duration: 0.7, ease: 'power3.out' }, 0.75)
+      tl.to(ruleRef.current, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, 0.95)
+      tl.to(taglineRef.current, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.1)
+      tl.to(contentRef.current, { opacity: 0, y: -24, duration: 0.35, ease: 'power2.in' }, 1.75)
+      tl.to(curtainRef.current, { yPercent: -112, duration: 0.75, ease: 'power3.inOut' }, 1.8)
 
       if (stepMode) {
         window.__ZEMS_INTRO_TL__ = tl
@@ -145,9 +130,7 @@ export function Intro({ onComplete }) {
       }
 
       return () => {
-        if (window.__ZEMS_INTRO_TL__ === tl) {
-          delete window.__ZEMS_INTRO_TL__
-        }
+        if (window.__ZEMS_INTRO_TL__ === tl) delete window.__ZEMS_INTRO_TL__
         tl.kill()
       }
     },
@@ -167,7 +150,7 @@ export function Intro({ onComplete }) {
     )
   }
 
-  const ticks = Array.from({ length: 36 }, (_, i) => i * 10)
+  const cardinal = [0, 90, 180, 270]
 
   return (
     <div
@@ -177,91 +160,72 @@ export function Intro({ onComplete }) {
       data-intro-active="true"
       data-intro-mode="full"
     >
-      <div ref={topHalfRef} className="absolute inset-x-0 top-0 h-1/2 bg-[var(--abyss)]" />
-      <div ref={bottomHalfRef} className="absolute inset-x-0 bottom-0 h-1/2 bg-[var(--abyss)]" />
+      {/* Curtain: abyss panel with a soft curved lower edge, lifts away at the end */}
+      <div ref={curtainRef} className="absolute inset-x-0 top-0 h-[112%] will-change-transform">
+        <div
+          className="absolute inset-0 bg-[var(--abyss)]"
+          style={{ borderBottomLeftRadius: '50% 8%', borderBottomRightRadius: '50% 8%' }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 40% 36% at 50% 44%, rgba(11,55,99,0.55) 0%, rgba(2,26,51,0) 70%)',
+          }}
+        />
 
-      <div
-        ref={horizonRef}
-        className="pointer-events-none absolute top-1/2 right-0 left-0 z-30 h-[2px] -translate-y-1/2 bg-[var(--teal)] shadow-[0_0_24px_rgba(8,140,179,0.75)]"
-      />
-
-      <div
-        ref={centerWrapRef}
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6"
-      >
-        <div className="relative flex h-[220px] w-[220px] items-center justify-center sm:h-[250px] sm:w-[250px]">
-          <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" fill="none">
-            <circle ref={ringRef} cx="100" cy="100" r="86" stroke="var(--gold)" strokeWidth="1.25" />
-            <g ref={ticksRef}>
-              {ticks.map((deg) => {
-                const isMajor = deg % 90 === 0
-                const isMid = deg % 30 === 0
-                const rad = ((deg - 90) * Math.PI) / 180
-                const r1 = isMajor ? 74 : isMid ? 78 : 82
-                const r2 = 86
-                return (
-                  <line
-                    key={deg}
-                    x1={100 + r1 * Math.cos(rad)}
-                    y1={100 + r1 * Math.sin(rad)}
-                    x2={100 + r2 * Math.cos(rad)}
-                    y2={100 + r2 * Math.sin(rad)}
-                    stroke="var(--gold-light)"
-                    strokeWidth={isMajor ? 1.6 : isMid ? 1.1 : 0.65}
-                    opacity={isMajor ? 1 : isMid ? 0.72 : 0.38}
-                  />
-                )
-              })}
-              <text
-                x="100"
-                y="12"
-                textAnchor="middle"
-                fill="var(--gold-light)"
-                fontSize="11"
-                fontFamily="var(--font-body)"
-                fontWeight="600"
-              >
-                N
-              </text>
-            </g>
-            <g ref={needleRef}>
-              <polygon points="100,20 106,46 94,46" fill="var(--gold-light)" />
-              <polygon points="100,180 105,154 95,154" fill="var(--teal)" opacity="0.7" />
-              <circle cx="100" cy="20" r="2.2" fill="var(--gold-light)" />
-            </g>
-          </svg>
-
-          <div
-            ref={iconRef}
-            className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full bg-[var(--abyss)]/90 sm:h-28 sm:w-28"
-            style={{ boxShadow: '0 0 0 1px rgba(229,193,111,0.16)' }}
-          >
+        <div
+          ref={contentRef}
+          className="absolute inset-x-0 top-0 flex h-[100vh] flex-col items-center justify-center px-6"
+        >
+          <div className="relative flex h-[168px] w-[168px] items-center justify-center sm:h-[188px] sm:w-[188px]">
+            <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" fill="none">
+              <circle ref={ringRef} cx="100" cy="100" r="92" stroke="var(--gold)" strokeWidth="1" />
+              <g ref={ticksRef}>
+                {cardinal.map((deg) => {
+                  const rad = ((deg - 90) * Math.PI) / 180
+                  return (
+                    <line
+                      key={deg}
+                      x1={100 + 84 * Math.cos(rad)}
+                      y1={100 + 84 * Math.sin(rad)}
+                      x2={100 + 92 * Math.cos(rad)}
+                      y2={100 + 92 * Math.sin(rad)}
+                      stroke="var(--gold-light)"
+                      strokeWidth="1.25"
+                    />
+                  )
+                })}
+              </g>
+            </svg>
             <img
+              ref={iconRef}
               src={SITE.logos.iconDark}
               alt=""
-              width={78}
-              height={64}
-              className="h-14 w-auto object-contain sm:h-16"
+              width={112}
+              height={92}
+              className="relative z-10 h-[84px] w-auto object-contain sm:h-[92px]"
             />
           </div>
-        </div>
 
-        <div
-          ref={lettersRef}
-          className="mt-5 flex overflow-hidden font-display text-[26px] font-bold tracking-[0.14em] text-white sm:text-[30px]"
-        >
-          {SITE.shortName.split('').map((ch, idx) => (
-            <span key={`${ch}-${idx}`} data-letter className="inline-block">
-              {ch}
-            </span>
-          ))}
-        </div>
+          <div ref={nameRef} className="mt-8 overflow-hidden pt-[0.08em] pb-[0.16em]">
+            <div
+              data-intro-name
+              className="font-display text-[15px] font-semibold tracking-[0.34em] text-white uppercase sm:text-[17px]"
+            >
+              {SITE.name}
+            </div>
+          </div>
 
-        <div
-          ref={taglineRef}
-          className="mt-2.5 text-center font-body text-[15px] font-normal text-[var(--text-on-navy)]"
-        >
-          {SITE.tagline}
+          <div ref={ruleRef} className="mt-4 h-px w-[96px] bg-[var(--gold)]" />
+
+          <div
+            ref={taglineRef}
+            className="mt-4 text-center font-display text-[14px] font-normal tracking-[0.02em] text-white/70 sm:text-[15px]"
+          >
+            {SITE.tagline}
+          </div>
         </div>
       </div>
     </div>

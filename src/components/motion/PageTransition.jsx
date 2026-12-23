@@ -1,19 +1,28 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { SITE } from '../../content/site'
 import { EASE } from '../../lib/motion'
 
+let hasMountedOnce = false
+
 /**
  * Route-level page transition: navy panel with ZEMS icon sweeps UP from the bottom
  * on exit, new page loads behind it, then the panel continues off the top on enter.
+ * Skipped cleanly on the very first page load (StrictMode-safe).
  */
 export function PageTransition({ children }) {
   const reducedMotion = useReducedMotion()
+  const [isInitialLoad] = useState(() => !hasMountedOnce)
+
+  useEffect(() => {
+    hasMountedOnce = true
+  }, [])
 
   if (reducedMotion) {
     return (
       <motion.div
-        initial={{ opacity: 0.94 }}
+        initial={isInitialLoad ? false : { opacity: 0.94 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0.94 }}
         transition={{ duration: 0.18 }}
@@ -26,7 +35,7 @@ export function PageTransition({ children }) {
   return (
     <>
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={isInitialLoad ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3, ease: EASE.helm }}

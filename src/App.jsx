@@ -20,7 +20,7 @@ function RouteFallback() {
 function AnimatedRoutes({ heroReady }) {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <Suspense fallback={<RouteFallback />}>
         <Routes location={location} key={location.pathname}>
           <Route

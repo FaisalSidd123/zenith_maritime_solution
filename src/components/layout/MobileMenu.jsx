@@ -61,7 +61,7 @@ export function MobileMenu({ open, onClose }) {
                 <Link
                   to="/about"
                   onClick={onClose}
-                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-semibold text-white no-underline hover:text-[var(--gold-light)]"
+                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-medium tracking-[-0.01em] text-white no-underline hover:text-[var(--gold-light)]"
                 >
                   About
                 </Link>
@@ -72,7 +72,7 @@ export function MobileMenu({ open, onClose }) {
                   type="button"
                   aria-expanded={servicesExpanded}
                   onClick={() => setServicesExpanded((v) => !v)}
-                  className="flex w-full cursor-pointer items-center justify-between py-2 text-left font-display text-[26px] font-semibold text-white"
+                  className="flex w-full cursor-pointer items-center justify-between py-2 text-left font-display text-[26px] font-medium tracking-[-0.01em] text-white"
                 >
                   <span>Services</span>
                   <ChevronDown
@@ -99,10 +99,10 @@ export function MobileMenu({ open, onClose }) {
                             className="flex items-center justify-between rounded-[var(--radius-frame)] border border-[var(--line-dark)] bg-[var(--navy)]/60 px-4 py-3 no-underline transition-colors hover:border-[var(--gold-light)]"
                           >
                             <div>
-                              <span className="block font-body text-[12px] font-semibold text-[var(--gold-light)]/90">
+                              <span className="block font-display text-[12px] font-semibold tracking-[0.06em] text-[var(--gold-light)]/90">
                                 Division {div.number} · {div.services.length} services
                               </span>
-                              <span className="mt-1 block font-body text-[15px] font-medium text-white">
+                              <span className="mt-1 block font-display text-[15px] font-medium text-white">
                                 {div.shortName}
                               </span>
                               <span className="mt-0.5 block font-body text-[13.5px] text-white/65">
@@ -117,7 +117,7 @@ export function MobileMenu({ open, onClose }) {
                         <Link
                           to="/services"
                           onClick={onClose}
-                          className="block pt-2 font-body text-[14px] font-semibold text-[var(--gold-light)] no-underline"
+                          className="block pt-2 font-display text-[14px] font-semibold text-[var(--gold-light)] no-underline"
                         >
                           All services →
                         </Link>
@@ -131,7 +131,7 @@ export function MobileMenu({ open, onClose }) {
                 <Link
                   to="/#how-we-work"
                   onClick={onClose}
-                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-semibold text-white no-underline hover:text-[var(--gold-light)]"
+                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-medium tracking-[-0.01em] text-white no-underline hover:text-[var(--gold-light)]"
                 >
                   How we work
                 </Link>
@@ -141,7 +141,7 @@ export function MobileMenu({ open, onClose }) {
                 <Link
                   to="/contact"
                   onClick={onClose}
-                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-semibold text-white no-underline hover:text-[var(--gold-light)]"
+                  className="block border-b border-[var(--line-dark)] py-4 font-display text-[26px] font-medium tracking-[-0.01em] text-white no-underline hover:text-[var(--gold-light)]"
                 >
                   Contact
                 </Link>

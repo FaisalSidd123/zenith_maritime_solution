@@ -74,16 +74,16 @@ export function Footer() {
               aria-label="ZEMS — Zenith Maritime Solutions Home"
             >
               <Logo variant="icon" surface="dark" height={40} />
-              <span className="font-display text-[17px] font-bold leading-none text-white sm:whitespace-nowrap">
+              <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.005em] text-white sm:whitespace-nowrap">
                 {SITE.name}
               </span>
             </Link>
-            <p className="mt-3 mb-0 max-w-xs font-body text-[14px] font-normal leading-[1.5] text-white/60">
+            <p className="mt-3 mb-0 max-w-xs font-display text-[14px] font-normal leading-[1.5] text-white/60">
               {SITE.tagline}
             </p>
             <Link
               to="/contact"
-              className="group mt-4 inline-flex items-center gap-1.5 font-body text-[14px] font-semibold text-[var(--gold-light)] no-underline transition-colors hover:text-white"
+              className="group mt-4 inline-flex items-center gap-1.5 font-display text-[14px] font-semibold text-[var(--gold-light)] no-underline transition-colors hover:text-white"
             >
               <span>Request a surveyor</span>
               <ArrowRight
@@ -97,10 +97,10 @@ export function Footer() {
           {/* Cols 5–12: four 2-col link columns (2x2 on mobile) */}
           <div className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8">
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
+              <h3 className="mb-5 font-display text-[11.5px] font-semibold leading-none tracking-[0.16em] text-[var(--gold-light)]/90 uppercase">
                 Company
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-display text-[14.5px] font-medium leading-[1.5]">
                 {SITE.footerColumns.company.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -115,10 +115,10 @@ export function Footer() {
             </div>
 
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
+              <h3 className="mb-5 font-display text-[11.5px] font-semibold leading-none tracking-[0.16em] text-[var(--gold-light)]/90 uppercase">
                 Divisions
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-display text-[14.5px] font-medium leading-[1.5]">
                 {SITE.footerColumns.divisions.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -133,10 +133,10 @@ export function Footer() {
             </div>
 
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
+              <h3 className="mb-5 font-display text-[11.5px] font-semibold leading-none tracking-[0.16em] text-[var(--gold-light)]/90 uppercase">
                 By mode
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-display text-[14.5px] font-medium leading-[1.5]">
                 {SITE.footerColumns.byMode.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -151,10 +151,10 @@ export function Footer() {
             </div>
 
             <div data-footer-col className="min-w-0">
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
+              <h3 className="mb-5 font-display text-[11.5px] font-semibold leading-none tracking-[0.16em] text-[var(--gold-light)]/90 uppercase">
                 Contact
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5] text-white/[0.68]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-display text-[14.5px] font-medium leading-[1.5] text-white/[0.68]">
                 {hasEmail ? (
                   <li className="break-words">
                     <a
@@ -186,7 +186,7 @@ export function Footer() {
         {/* 48px below columns -> hairline -> 20px tall bottom row */}
         <div
           data-footer-col
-          className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--line-dark)] pt-5 font-body text-[13.5px] font-normal leading-[20px] text-white/55 sm:flex-row sm:items-center"
+          className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--line-dark)] pt-5 font-display text-[13px] font-normal leading-[20px] text-white/55 sm:flex-row sm:items-center"
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>© {SITE.copyrightYear} {hasLegalName ? PLACEHOLDERS.companyRegisteredName : SITE.name}</span>

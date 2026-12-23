@@ -50,7 +50,7 @@ export function Logo({
       />
       {withWordmark ? (
         <span
-          className={`font-display text-[19px] font-bold leading-none tracking-[0.08em] uppercase ${
+          className={`font-display text-[18px] font-semibold leading-none tracking-[0.18em] uppercase ${
             isDark ? 'text-white' : 'text-[var(--navy)]'
           }`}
         >
