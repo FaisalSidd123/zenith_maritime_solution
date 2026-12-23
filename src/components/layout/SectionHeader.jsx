@@ -4,7 +4,7 @@ import { Eyebrow } from '../ui/Eyebrow'
 /**
  * v2 SectionHeader (one pattern, everywhere):
  * - Eyebrow ("02 · Our commitment"), 20px gap, then grid row with H2 (cols 1–7)
- *   and intro (cols 8–12) aligned to the bottom edge (items-end). NO hairline under eyebrow.
+ *   and intro (cols 8–12), both aligned to the top edge so they start on the same line.
  * - Optional `align="center"` variant (max-width 760px) for CEO note & CTA.
  * - 56px gap desktop / 36px mobile to section body.
  */
@@ -75,9 +75,9 @@ export function SectionHeader({
       )}
 
       {(title || intro) && (
-        <Grid className="items-end">
+        <Grid className="items-start">
           {title ? (
-            <div className="col-span-12 overflow-hidden pb-[0.06em] lg:col-span-7">
+            <div className="col-span-12 overflow-hidden pb-[0.06em] lg:col-span-6">
               <h2
                 id={headingId}
                 data-reveal-title
@@ -89,7 +89,7 @@ export function SectionHeader({
             </div>
           ) : null}
           {intro ? (
-            <div className="col-span-12 mt-4 lg:col-span-5 lg:mt-0">
+            <div className="col-span-12 mt-4 lg:col-span-5 lg:col-start-8 lg:mt-0 lg:pt-[0.2em]">
               <p
                 data-reveal-intro
                 className={`m-0 ${introColor}`}

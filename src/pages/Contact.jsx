@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useSearchParams } from 'react-router-dom'
-import { Check, CheckCircle2, Copy, Mail, MapPin, Phone, ShieldAlert } from 'lucide-react'
+import { Check, CheckCircle2, ClipboardList, Copy, Mail, MapPin, Phone, ShieldAlert } from 'lucide-react'
 import { Navbar } from '../components/layout/Navbar'
 import { Footer } from '../components/layout/Footer'
 import { PageMeta } from '../components/seo/PageMeta'
@@ -15,6 +15,17 @@ import { ALL_SERVICES, DIVISIONS } from '../content/divisions'
 import { CONTACT_CONTENT } from '../content/contact'
 import { isConfirmed, PLACEHOLDERS, SITE } from '../content/site'
 import { submitEnquiry } from '../lib/enquiry'
+import { PhotoSlot } from '../components/media/PhotoSlot'
+import { hasPhoto } from '../lib/photos'
+
+const CONTACT_PHOTO = ['d2-assurance', 'd1-surveying', 'h1-hero'].find((p) => hasPhoto(p)) || null
+
+const HELPFUL_DETAILS = [
+  'Vessel name or IMO number',
+  'Port or location and the dates you need',
+  'The service or scope of the assignment',
+  'Any documents or deadlines we should know about',
+]
 
 const INPUT_CLASS =
   'h-[52px] w-full rounded-[var(--radius-input)] border border-[var(--line-light)] bg-[var(--white)] px-4 font-body text-[15px] text-[var(--ink)] placeholder:text-[var(--steel)]/65 focus:border-[var(--navy)] focus:outline-none'
@@ -90,13 +101,24 @@ export function Contact() {
       <main className="pt-[68px]">
         <Section tone="navy" compact aria-labelledby="contact-hero-heading">
           <Container>
-            <Eyebrow tone="dark">{CONTACT_CONTENT.eyebrow}</Eyebrow>
-            <h1 id="contact-hero-heading" className="mt-4 text-white" style={{ fontSize: 'var(--text-h1-inner)', lineHeight: 1.08 }}>
-              {CONTACT_CONTENT.title}
-            </h1>
-            <p className="mt-5 mb-0 max-w-2xl text-[var(--text-on-navy)]" style={{ fontSize: 'var(--text-lead)', lineHeight: 1.6 }}>
-              {CONTACT_CONTENT.intro}
-            </p>
+            <Grid className="items-center gap-y-10">
+              <div className="col-span-12 lg:col-span-6">
+                <Eyebrow tone="dark">{CONTACT_CONTENT.eyebrow}</Eyebrow>
+                <h1 id="contact-hero-heading" className="mt-4 text-white" style={{ fontSize: 'var(--text-h1-inner)', lineHeight: 1.08 }}>
+                  {CONTACT_CONTENT.title}
+                </h1>
+                <p className="mt-5 mb-0 max-w-[48ch] text-[var(--text-on-navy)]" style={{ fontSize: 'var(--text-lead)', lineHeight: 1.6 }}>
+                  {CONTACT_CONTENT.intro}
+                </p>
+              </div>
+              {CONTACT_PHOTO ? (
+                <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-white/[0.14] bg-[var(--abyss)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]">
+                    <PhotoSlot prefix={CONTACT_PHOTO} width={1280} height={800} sizes="(max-width: 1023px) 100vw, 42vw" loading="eager" />
+                  </div>
+                </div>
+              ) : null}
+            </Grid>
           </Container>
         </Section>
 
@@ -109,7 +131,7 @@ export function Contact() {
                     <div className="py-4" role="status">
                       <div className="flex items-center gap-3 text-[var(--navy)]">
                         <CheckCircle2 className="h-6 w-6 text-[var(--teal-ink)]" strokeWidth={1.75} />
-                        <h2 className="m-0 font-display text-[26px] font-bold">
+                        <h2 className="m-0 font-display text-[26px] font-semibold">
                           Enquiry draft prepared
                         </h2>
                       </div>
@@ -329,9 +351,9 @@ export function Contact() {
                 </Card>
               </div>
 
-              <div className="col-span-12 space-y-6 lg:col-span-4 lg:col-start-9">
+              <div className="col-span-12 space-y-6 lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8">
                 <Card tone="navy" className="space-y-5">
-                  <h2 className="m-0 font-body text-[13px] font-semibold tracking-[0.08em] text-[var(--gold-light)] uppercase">
+                  <h2 className="m-0 font-display text-[13px] font-semibold tracking-[0.08em] text-[var(--gold-light)] uppercase">
                     Direct contact
                   </h2>
                   <div className="space-y-4 text-[15px] text-[var(--text-on-navy)]">
@@ -382,8 +404,25 @@ export function Contact() {
                   </div>
                 ) : null}
 
+                <Card tone="white">
+                  <div className="flex items-center gap-2.5 text-[var(--navy)]">
+                    <ClipboardList className="h-4 w-4 text-[var(--teal-ink)]" strokeWidth={1.75} aria-hidden="true" />
+                    <h2 className="m-0 font-display text-[13px] font-semibold tracking-[0.08em] uppercase">
+                      Helpful details to include
+                    </h2>
+                  </div>
+                  <ul className="m-0 mt-4 list-none space-y-2.5 p-0">
+                    {HELPFUL_DETAILS.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.5] text-[var(--text-on-light-muted)]">
+                        <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+
                 <Card id="privacy" tone="white" className="scroll-mt-28">
-                  <h2 className="m-0 font-body text-[13px] font-semibold tracking-[0.08em] text-[var(--navy)] uppercase">
+                  <h2 className="m-0 font-display text-[13px] font-semibold tracking-[0.08em] text-[var(--navy)] uppercase">
                     Privacy notice (UK GDPR)
                   </h2>
                   <p className="mt-3 mb-0 text-[14px] leading-[1.6] text-[var(--text-on-light-muted)]">

@@ -92,21 +92,25 @@ export function Process() {
         />
 
         <div ref={desktopWrapRef} className="relative hidden lg:block">
+          {/* Line runs from the centre of the first circle to the centre of the last one.
+              Circles sit at the left edge of each column (4 columns, 24px gaps). */}
           <div
             aria-hidden="true"
-            className="absolute top-[20px] right-[12.5%] left-[12.5%] h-[1.5px] bg-[var(--gold)]/20"
+            className="absolute top-[20px] left-[20px] h-[1.5px] bg-[var(--gold)]/20"
+            style={{ right: 'calc((100% - 72px) / 4 - 20px)' }}
           />
           <div
             data-process-line
             aria-hidden="true"
-            className="absolute top-[20px] right-[12.5%] left-[12.5%] h-[1.5px] origin-left bg-[var(--gold)] will-change-transform"
+            className="absolute top-[20px] left-[20px] h-[1.5px] origin-left bg-[var(--gold)] will-change-transform"
+            style={{ right: 'calc((100% - 72px) / 4 - 20px)' }}
           />
           <div className="grid grid-cols-4 items-stretch gap-6">
             {HOME_CONTENT.process.steps.map((step) => (
-              <div key={step.number} className="flex h-full flex-col items-center">
+              <div key={step.number} className="flex h-full flex-col items-start">
                 <div
                   data-process-circle
-                  className="relative z-10 mb-6 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-[var(--gold)] bg-[var(--white)] font-body text-[14px] font-semibold tabular-nums"
+                  className="relative z-10 mb-6 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-[var(--gold)] bg-[var(--white)] font-display text-[14px] font-semibold tabular-nums"
                 >
                   <span
                     data-process-fill
@@ -140,7 +144,7 @@ export function Process() {
           />
           {HOME_CONTENT.process.steps.map((step) => (
             <div key={step.number} data-reveal-item className="relative flex items-start gap-4">
-              <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[var(--gold)] bg-[var(--white)] font-body text-[14px] font-semibold text-[var(--gold-ink)] tabular-nums">
+              <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[var(--gold)] bg-[var(--white)] font-display text-[14px] font-semibold text-[var(--gold-ink)] tabular-nums">
                 {step.number}
               </div>
               <Card tone="white" className="flex-1 p-5">
