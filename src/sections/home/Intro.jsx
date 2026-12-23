@@ -80,6 +80,7 @@ export function Intro({ onComplete }) {
       if (mode === 'skip' || !rootRef.current) return undefined
 
       if (mode === 'nonHome' || mode === 'repeat') {
+        onComplete?.()
         const t = gsap.to(rootRef.current, {
           opacity: 0,
           duration: 0.4,
@@ -87,7 +88,6 @@ export function Intro({ onComplete }) {
           onComplete: () => {
             markIntroSeen()
             setDone(true)
-            onComplete?.()
           },
         })
         return () => t.kill()
@@ -110,7 +110,6 @@ export function Intro({ onComplete }) {
           if (!stepMode) {
             markIntroSeen()
             setDone(true)
-            onComplete?.()
           }
         },
       })
@@ -123,6 +122,9 @@ export function Intro({ onComplete }) {
       tl.to(taglineRef.current, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.1)
       tl.to(contentRef.current, { opacity: 0, y: -24, duration: 0.35, ease: 'power2.in' }, 1.75)
       tl.to(curtainRef.current, { yPercent: -112, duration: 0.75, ease: 'power3.inOut' }, 1.8)
+      // Start the hero entrance as the curtain begins to lift, so it is already
+      // arriving when the hero comes into view (no empty moment).
+      if (!stepMode) tl.call(() => onComplete?.(), null, 1.85)
 
       if (stepMode) {
         window.__ZEMS_INTRO_TL__ = tl

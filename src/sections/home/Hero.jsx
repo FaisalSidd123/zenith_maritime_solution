@@ -74,6 +74,7 @@ export function Hero({ ready = true }) {
   const ringSpinRef = useRef(null)
   const mobileMediaRef = useRef(null)
   const mobileFrameRef = useRef(null)
+  const glowRef = useRef(null)
   const playedRef = useRef(false)
 
   const heroAssets = useMemo(() => {
@@ -124,6 +125,7 @@ export function Hero({ ready = true }) {
         if (cardBRef.current) gsap.set(cardBRef.current, { opacity: 0, x: -32 })
         if (cardCRef.current) gsap.set(cardCRef.current, { opacity: 0, y: -28 })
         if (ringFadeRef.current) gsap.set(ringFadeRef.current, { opacity: 0 })
+        if (glowRef.current) gsap.set(glowRef.current, { opacity: 0 })
       }
 
       // Ambient continuous loops (always safe inside useGSAP scope)
@@ -237,6 +239,9 @@ export function Hero({ ready = true }) {
             { opacity: 1, y: 0, duration: 0.78, ease: EASE.helmGsap, clearProps: 'transform' },
             0.4
           )
+        }
+        if (glowRef.current) {
+          tl.to(glowRef.current, { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.45)
         }
         if (ringFadeRef.current) {
           tl.to(ringFadeRef.current, { opacity: 1, duration: 1.05, ease: 'power2.out' }, 0.6)
@@ -358,6 +363,8 @@ export function Hero({ ready = true }) {
             <div className="relative md:origin-center md:scale-[0.9] lg:scale-100">
               {/* Soft teal light glow (~120% of image size) centred behind main image */}
               <div
+                ref={glowRef}
+                data-hero-reveal
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-[calc(50%-14px)] z-0 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2"
                 style={{
