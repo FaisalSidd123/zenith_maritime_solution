@@ -41,9 +41,9 @@ export function MobileMenu({ open, onClose }) {
           transition={{ duration: reducedMotion ? 0.15 : 0.3, ease: EASE.helm }}
           className="fixed inset-0 z-[80] flex flex-col bg-[var(--abyss)] text-white lg:hidden"
         >
-          <div className="zems-container flex h-[68px] shrink-0 items-center justify-between border-b border-[var(--line-dark)]">
+          <div className="zems-container flex h-[64px] shrink-0 items-center justify-between border-b border-[var(--line-dark)]">
             <Link to="/" onClick={onClose} className="no-underline">
-              <Logo variant="icon" surface="dark" withWordmark height={38} />
+              <Logo variant="icon" surface="dark" withWordmark height={36} />
             </Link>
             <button
               type="button"
@@ -99,11 +99,14 @@ export function MobileMenu({ open, onClose }) {
                             className="flex items-center justify-between rounded-[var(--radius-frame)] border border-[var(--line-dark)] bg-[var(--navy)]/60 px-4 py-3 no-underline transition-colors hover:border-[var(--gold-light)]"
                           >
                             <div>
-                              <span className="block font-body text-[12px] font-semibold text-[var(--gold-light)]">
+                              <span className="block font-body text-[12px] font-semibold text-[var(--gold-light)]/90">
                                 Division {div.number} · {div.services.length} services
                               </span>
-                              <span className="mt-1 block text-[15px] font-medium text-white">
+                              <span className="mt-1 block font-body text-[15px] font-medium text-white">
                                 {div.shortName}
+                              </span>
+                              <span className="mt-0.5 block font-body text-[13.5px] text-white/65">
+                                {div.mode === 'remote' ? 'Remote advisory' : 'Onboard attendance'}
                               </span>
                             </div>
                             <Tag tone={div.mode === 'remote' ? 'teal' : 'gold'}>

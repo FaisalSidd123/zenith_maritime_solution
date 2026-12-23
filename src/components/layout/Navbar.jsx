@@ -94,8 +94,8 @@ export function Navbar({ solidAlways = false }) {
         <div
           className={`transition-all duration-300 ${
             solidBar
-              ? 'h-[68px] border-b border-[var(--line-dark)] bg-[var(--glass-nav)] backdrop-blur-[14px]'
-              : 'h-[80px] bg-transparent'
+              ? 'h-[64px] border-b border-[var(--line-dark)] bg-[var(--glass-nav)] backdrop-blur-[14px]'
+              : 'h-[76px] bg-transparent'
           }`}
         >
           <div className="zems-container flex h-full items-center justify-between gap-6">
@@ -105,10 +105,10 @@ export function Navbar({ solidAlways = false }) {
               className="shrink-0 no-underline focus-visible:outline-offset-4"
               aria-label="ZEMS — Zenith Maritime Solutions Home"
             >
-              <Logo variant="icon" surface="dark" withWordmark height={44} />
+              <Logo variant="icon" surface="dark" withWordmark height={40} />
             </Link>
 
-            <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-9 lg:flex">
               {SITE.navLinks.map((link) => {
                 if (link.hasMegaMenu) {
                   return (
@@ -125,15 +125,15 @@ export function Navbar({ solidAlways = false }) {
                         aria-controls="services-mega-menu"
                         onClick={() => setMegaOpen((v) => !v)}
                         onKeyDown={handleTriggerKeyDown}
-                        className={`zems-link relative inline-flex cursor-pointer items-center gap-1.5 bg-transparent py-1 font-body text-[15px] font-medium transition-colors ${
+                        className={`zems-link relative inline-flex cursor-pointer items-center gap-1.5 bg-transparent py-1 font-body text-[15px] font-medium tracking-[0.005em] transition-colors ${
                           megaOpen
                             ? 'text-white'
-                            : 'text-white/85 hover:text-white'
+                            : 'text-white/[0.78] hover:text-white'
                         }`}
                       >
                         <span>{link.label}</span>
                         <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-300 ${
+                          className={`h-[14px] w-[14px] transition-transform duration-300 ${
                             megaOpen ? 'rotate-180' : 'rotate-0'
                           }`}
                           strokeWidth={1.75}
@@ -149,7 +149,7 @@ export function Navbar({ solidAlways = false }) {
                     key={link.label}
                     to={link.to}
                     onClick={() => setMegaOpen(false)}
-                    className="zems-link font-body text-[15px] font-medium text-white/85 no-underline hover:text-white"
+                    className="zems-link font-body text-[15px] font-medium tracking-[0.005em] text-white/[0.78] no-underline hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -235,7 +235,7 @@ export function Navbar({ solidAlways = false }) {
                               <Link
                                 to={`/services/${div.id}#${service.slug}`}
                                 onClick={() => setMegaOpen(false)}
-                                className="block text-[14px] leading-snug text-[var(--text-on-navy)] no-underline transition-colors hover:text-white"
+                                className="block font-body text-[15px] font-medium leading-snug text-white/[0.78] no-underline transition-colors hover:text-white"
                               >
                                 {service.name}
                               </Link>
@@ -269,7 +269,7 @@ export function Navbar({ solidAlways = false }) {
                       />
                     </div>
                     <div className="mt-4">
-                      <p className="m-0 text-[14px] leading-relaxed text-[var(--text-on-navy)]">
+                      <p className="m-0 font-body text-[13.5px] leading-relaxed text-white/65">
                         Not sure which division fits your vessel or assignment?
                       </p>
                       <Link

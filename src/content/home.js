@@ -24,6 +24,12 @@ export const HOME_CONTENT = {
     ],
   },
   voyage: {
+    eyebrow: 'The ZEMS standard',
+    stage1Title: 'Every voyage carries risk.',
+    stage2Line1: 'Every decision',
+    stage2Line2: 'needs evidence.',
+    stage2Sub:
+      'Independent surveys, remote assurance and voyage data analysis, reported clearly within the agreed scope.',
     line1: 'Navigating expertise.',
     line2Prefix: 'Delivering ',
     line2Accent: 'solutions.',

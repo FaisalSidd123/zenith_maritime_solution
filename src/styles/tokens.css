@@ -55,8 +55,8 @@
   --section-pad-mobile: 72px;
   --section-pad-tablet: 88px;
   --section-pad-desktop: 120px;
-  --nav-height: 80px;
-  --nav-height-scrolled: 68px;
+  --nav-height: 76px;
+  --nav-height-scrolled: 64px;
 
   /* Radii (v2 clean corporate system) */
   --radius-btn: 8px;

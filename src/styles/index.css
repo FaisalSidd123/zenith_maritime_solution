@@ -94,7 +94,7 @@
     left: 0;
     right: 0;
     bottom: -4px;
-    height: 2px;
+    height: 1.5px;
     background-color: var(--gold);
     transform: scaleX(0);
     transform-origin: center center;
@@ -234,7 +234,7 @@
   .zems-btn-sm {
     height: 44px;
     padding-inline: 20px;
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .zems-btn-primary {

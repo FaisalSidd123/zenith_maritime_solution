@@ -78,7 +78,7 @@ export function Footer() {
                 {SITE.name}
               </span>
             </Link>
-            <p className="mt-3 mb-0 max-w-xs text-[15px] leading-[1.5] text-[var(--text-on-navy-muted)]">
+            <p className="mt-3 mb-0 max-w-xs font-body text-[14px] font-normal leading-[1.5] text-white/60">
               {SITE.tagline}
             </p>
             <Link
@@ -97,15 +97,15 @@ export function Footer() {
           {/* Cols 5–12: four 2-col link columns (2x2 on mobile) */}
           <div className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8">
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)] uppercase">
+              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
                 Company
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 text-[15px] leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
                 {SITE.footerColumns.company.map((item) => (
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-[var(--text-on-navy)] no-underline transition-colors hover:text-white"
+                      className="text-white/[0.68] no-underline transition-colors hover:text-white"
                     >
                       {item.label}
                     </Link>
@@ -115,15 +115,15 @@ export function Footer() {
             </div>
 
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)] uppercase">
+              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
                 Divisions
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 text-[15px] leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
                 {SITE.footerColumns.divisions.map((item) => (
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-[var(--text-on-navy)] no-underline transition-colors hover:text-white xl:whitespace-nowrap"
+                      className="text-white/[0.68] no-underline transition-colors hover:text-white xl:whitespace-nowrap"
                     >
                       {item.label}
                     </Link>
@@ -133,15 +133,15 @@ export function Footer() {
             </div>
 
             <div data-footer-col>
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)] uppercase">
+              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
                 By mode
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 text-[15px] leading-[1.5]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5]">
                 {SITE.footerColumns.byMode.map((item) => (
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-[var(--text-on-navy)] no-underline transition-colors hover:text-white"
+                      className="text-white/[0.68] no-underline transition-colors hover:text-white"
                     >
                       {item.label}
                     </Link>
@@ -151,15 +151,15 @@ export function Footer() {
             </div>
 
             <div data-footer-col className="min-w-0">
-              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)] uppercase">
+              <h3 className="mb-4 font-body text-[12px] font-semibold leading-none tracking-[0.12em] text-[var(--gold-light)]/90 uppercase">
                 Contact
               </h3>
-              <ul className="m-0 list-none space-y-[10px] p-0 text-[15px] leading-[1.5] text-[var(--text-on-navy)]">
+              <ul className="m-0 list-none space-y-[10px] p-0 font-body text-[14.5px] font-normal leading-[1.5] text-white/[0.68]">
                 {hasEmail ? (
                   <li className="break-words">
                     <a
                       href={`mailto:${PLACEHOLDERS.email}`}
-                      className="text-[var(--text-on-navy)] no-underline hover:text-white"
+                      className="text-white/[0.68] no-underline transition-colors hover:text-white"
                     >
                       {PLACEHOLDERS.email}
                     </a>
@@ -168,14 +168,14 @@ export function Footer() {
                   <li>
                     <Link
                       to="/contact"
-                      className="text-[var(--text-on-navy)] no-underline hover:text-white"
+                      className="text-white/[0.68] no-underline transition-colors hover:text-white"
                     >
                       Submit an enquiry
                     </Link>
                   </li>
                 )}
                 {hasPhone ? <li className="break-words">{PLACEHOLDERS.phone}</li> : null}
-                <li className="break-words text-white/60">
+                <li className="break-words text-white/55">
                   {hasAddress ? PLACEHOLDERS.headquartersAddress : SITE.country}
                 </li>
               </ul>
@@ -186,7 +186,7 @@ export function Footer() {
         {/* 48px below columns -> hairline -> 20px tall bottom row */}
         <div
           data-footer-col
-          className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--line-dark)] pt-5 text-[14px] leading-[20px] text-white/60 sm:flex-row sm:items-center"
+          className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--line-dark)] pt-5 font-body text-[13.5px] font-normal leading-[20px] text-white/55 sm:flex-row sm:items-center"
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>© {SITE.copyrightYear} {hasLegalName ? PLACEHOLDERS.companyRegisteredName : SITE.name}</span>
@@ -198,7 +198,7 @@ export function Footer() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="text-white/60 no-underline transition-colors hover:text-white"
+                className="text-white/55 no-underline transition-colors hover:text-white"
               >
                 {item.label}
               </Link>
