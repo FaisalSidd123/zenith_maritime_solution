@@ -1,0 +1,81 @@
+:root {
+  /* Brand palette (unchanged) */
+  --abyss: #021a33;
+  --navy: #042950;
+  --navy-700: #0b3763;
+  --steel: #295678;
+  --teal: #088cb3;
+  --teal-ink: #066685;
+  --teal-soft: #609eb5;
+  --gold: #c29438;
+  --gold-hover: #d4a64a;
+  --gold-ink: #845e12;
+  --gold-light: #e5c16f;
+  --chart: #f4f2ed;
+  --white: #ffffff;
+  --ink: #0a1626;
+
+  /* Text & surface alphas */
+  --text-on-navy: rgba(255, 255, 255, 0.8);
+  --text-on-navy-muted: rgba(255, 255, 255, 0.64);
+  --text-on-light-muted: rgba(10, 22, 38, 0.68);
+  --icon-circle-light: rgba(4, 41, 80, 0.06);
+  --icon-circle-dark: rgba(255, 255, 255, 0.08);
+  --glass-badge: rgba(2, 26, 51, 0.55);
+  --glass-nav: rgba(2, 26, 51, 0.9);
+
+  /* Clean subtle borders */
+  --line-light: rgba(4, 41, 80, 0.1);
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --line-dark-strong: rgba(255, 255, 255, 0.12);
+  --line-btn-dark: rgba(255, 255, 255, 0.35);
+
+  /* Two fonts only: Manrope (headings) + Inter (everything else) */
+  --font-display: 'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* v2 Type scale */
+  --text-h1-home: clamp(40px, 4.3vw, 68px);
+  --text-h1-inner: clamp(36px, 4vw, 60px);
+  --text-h2: clamp(30px, 3vw, 46px);
+  --text-h3: clamp(19px, 1.5vw, 22px);
+  --text-lead: 19px;
+  --text-body: 17px;
+  --text-small: 15px;
+  --text-eyebrow: 13px;
+  --text-tag: 12px;
+
+  /* Layout */
+  --container-max: 1320px;
+  --gutter-mobile: 16px;
+  --gutter-desktop: 24px;
+  --pad-x-mobile: 20px;
+  --pad-x-tablet: 40px;
+  --pad-x-desktop: 64px;
+  --section-pad-mobile: 72px;
+  --section-pad-tablet: 88px;
+  --section-pad-desktop: 120px;
+  --nav-height: 80px;
+  --nav-height-scrolled: 68px;
+
+  /* Radii (v2 clean corporate system) */
+  --radius-btn: 8px;
+  --radius-input: 10px;
+  --radius-frame: 12px;
+  --radius-card: 16px;
+  --radius-hero-panel: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card-hover: 0 20px 44px -18px rgba(2, 26, 51, 0.22);
+
+  /* Motion */
+  --ease-helm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tide: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-hover: 0.28s;
+  --dur-reveal: 0.8s;
+
+  /* Accessible focus ring */
+  --focus-ring: 2px solid var(--gold);
+  --focus-offset: 3px;
+}

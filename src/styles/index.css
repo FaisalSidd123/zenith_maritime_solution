@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-abyss: var(--abyss);
+  --color-navy: var(--navy);
+  --color-navy-700: var(--navy-700);
+  --color-steel: var(--steel);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-teal-soft: var(--teal-soft);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-light: var(--gold-light);
+  --color-chart: var(--chart);
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-line-light: var(--line-light);
+  --color-line-dark: var(--line-dark);
+  --color-text-on-navy: var(--text-on-navy);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-btn: var(--radius-btn);
+  --radius-input: var(--radius-input);
+  --radius-frame: var(--radius-frame);
+  --radius-card: var(--radius-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+}
+
+@layer base {
+  html {
+    background-color: var(--abyss);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--abyss);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Shared subtle photographic grade */
+  .zems-photo {
+    filter: saturate(0.92) contrast(1.04);
+  }
+
+  /* Subtle underline growing from centre on nav/inline links */
+  .zems-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease-helm);
+  }
+
+  .zems-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background-color: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center center;
+    transition: transform var(--dur-hover) var(--ease-helm);
+  }
+
+  .zems-link:hover::after,
+  .zems-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .zems-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--pad-x-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .zems-container {
+      padding-inline: var(--pad-x-tablet);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .zems-container {
+      padding-inline: var(--pad-x-desktop);
+    }
+  }
+
+  /* v2 section padding: 72px mobile / 88px tablet / 120px desktop */
+  .zems-section {
+    padding-block: var(--section-pad-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .zems-section {
+      padding-block: var(--section-pad-tablet);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .zems-section {
+      padding-block: var(--section-pad-desktop);
+    }
+  }
+
+  .zems-section-compact {
+    padding-block: 64px;
+  }
+
+  @media (min-width: 1024px) {
+    .zems-section-compact {
+      padding-block: 80px;
+    }
+  }
+
+  /* 12-column grid primitive */
+  .zems-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .zems-grid {
+      gap: var(--gutter-desktop);
+    }
+  }
+
+  /* v2 Card: radius 16px, 1px hairline border, 28px padding */
+  .zems-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    padding: 28px;
+    transition: transform var(--dur-hover) var(--ease-helm),
+      box-shadow var(--dur-hover) var(--ease-helm),
+      border-color var(--dur-hover) var(--ease-helm);
+  }
+
+  .zems-card-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* v2 Button system: 48px tall (44px compact nav), radius 8px, Inter 600 15px */
+  .zems-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding-inline: 24px;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--dur-hover) var(--ease-helm),
+      color var(--dur-hover) var(--ease-helm),
+      border-color var(--dur-hover) var(--ease-helm);
+  }
+
+  .zems-btn-sm {
+    height: 44px;
+    padding-inline: 20px;
+    font-size: 15px;
+  }
+
+  .zems-btn-primary {
+    background-color: var(--gold);
+    color: var(--abyss);
+    border: 1px solid var(--gold);
+  }
+
+  .zems-btn-primary:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+  }
+
+  .zems-btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 1px solid var(--line-btn-dark);
+  }
+
+  .zems-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .zems-btn-secondary-light {
+    background-color: transparent;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+  }
+
+  .zems-btn-secondary-light:hover {
+    background-color: rgba(4, 41, 80, 0.05);
+  }
+
+  .zems-btn .zems-btn-arrow {
+    transition: transform var(--dur-hover) var(--ease-helm);
+  }
+
+  .zems-btn:hover .zems-btn-arrow {
+    transform: translateX(4px);
+  }
+}
